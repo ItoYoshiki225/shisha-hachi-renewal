@@ -2,6 +2,9 @@
 
 シーシャ屋 はっち（https://shisha-hachi.jp/ ）のリニューアル用サイトです。HTML・CSS・JavaScriptだけで動き、ビルドは不要です。
 
+このブランチ（`feature/luxury-design`）は、臙脂・真鍮・明朝の縦書きでまとめた高級感のある案です。
+黄色い看板を使った案は `feature/renewal-design` にあります。
+
 ## 見る
 
 `index.html` をブラウザで開きます（写真と書体の表示にネット接続が必要です）。
@@ -15,13 +18,13 @@
 | `price.html` | 料金 |
 | `shops.html` | 3店舗の詳細 |
 | `css/style.css` | 全ページ共通の見た目。色と書体は先頭の `:root` |
-| `js/hours.js` | トップの看板に出す「営業中」の判定 |
+| `js/hours.js` | トップに出す「営業中」の判定 |
 | `tools/fetch-images.sh` | 写真を `images/` に取り込む |
 
 ## 営業時間を変えるとき
 
 `js/hours.js` の `SHOPS` と、`index.html`・`shops.html` の本文を両方直します。
-臨時休業と年末年始の休みは、看板の判定に入っていません。
+臨時休業と年末年始の休みは、営業中の判定に入っていません。
 
 ## 公開前にやること
 

@@ -7,7 +7,7 @@ base='https://i0.wp.com/shisha-hachi.jp/wp-content/uploads/2026/02/'
 urls=$(grep -ohE "${base}[^\"]+" ./*.html | sed 's/?w=.*//' | sort -u) || { echo "書き換える画像はありません"; exit 0; }
 for u in $urls; do
   echo "保存: ${u##*/}"
-  curl -fsSL "$u?w=1400" -o "images/${u##*/}"
+  curl -fsSL "$u?w=2000" -o "images/${u##*/}"
 done
 # 全部保存できたあとで書き換える
 for f in ./*.html; do
