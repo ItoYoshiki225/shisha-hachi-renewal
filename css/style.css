@@ -1,0 +1,149 @@
+/* シーシャ屋 はっち
+   色は店にあるものから: 江ノ島の手書き看板の黄、床板の水色、高田馬場の内装の紺、蜂の琥珀 */
+:root{
+  --sign:#ffdc1f; --ink:#1f1b18; --navy:#23304a; --deck:#74c6cd; --amber:#a85f00; --floor:#ecebe9;
+  --hand:"Yusei Magic","Zen Maru Gothic",sans-serif;
+  --body:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --wide:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;font:400 16px/1.95 var(--body);color:var(--ink);background:#fff;-webkit-text-size-adjust:100%}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit;text-underline-offset:.25em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.45;margin:0;word-break:auto-phrase}
+h2{font-size:clamp(1.65rem,3.4vw,2.3rem)}
+h3{font-size:1.4rem}
+p+h3{margin-top:1.6em}
+p{margin:0 0 1.2em}
+p:last-child{margin-bottom:0}
+.wrap{width:min(var(--wide),100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:20;background:#fff;padding:8px}
+
+/* ヘッダー */
+.head{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #ddd}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:84px}
+.logo{display:block;position:relative;width:92px;height:76px;overflow:hidden;flex:none}
+.logo img{position:absolute;width:130px;height:130px;max-width:none;left:-22px;top:-22px}
+.nav{display:flex;gap:clamp(16px,3vw,36px)}
+.nav a{font-weight:700;text-decoration:none;padding:8px 0;border-bottom:3px solid transparent}
+.nav a:hover{border-color:var(--ink)}
+.nav a[aria-current]{border-color:var(--sign)}
+
+/* トップの写真と看板 */
+.hero{position:relative;padding-bottom:110px}
+.doors{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:4px;height:min(70vh,640px);min-height:440px}
+.doors a{position:relative;overflow:hidden;color:#fff;text-decoration:none}
+.doors img{height:100%}
+.doors span{position:absolute;right:0;top:0;background:var(--ink);font-family:var(--hand);font-size:1.15rem;line-height:1;padding:12px 14px}
+.doors a:hover span,.doors a:focus-visible span{background:var(--sign);color:var(--ink)}
+.doors a:focus-visible{outline-offset:-6px;outline-color:var(--sign)}
+.board{position:absolute;left:max(20px,calc(50vw - var(--wide)/2));bottom:28px;width:min(560px,100% - 40px);
+  background:var(--sign);padding:30px 34px 26px;transform:rotate(-1.6deg);box-shadow:3px 5px 0 rgba(31,27,24,.28)}
+.board h1 span{display:inline-block}
+.board h1{font-size:clamp(1.75rem,3.6vw,2.55rem);line-height:1.35}
+.today{list-style:none;margin:18px 0 0;padding:0}
+.today li{display:grid;grid-template-columns:6.2em 1fr auto;gap:10px;align-items:baseline;border-top:2px solid var(--ink);padding:7px 0;line-height:1.5}
+.today b{font-family:var(--hand);font-weight:400;font-size:1.1rem}
+.today em{font-style:normal;font-weight:700}
+.today .open em{background:var(--ink);color:var(--sign);padding:0 9px}
+
+/* お知らせ */
+.notice{border-block:1px solid #ddd}
+.notice .wrap{display:flex;gap:28px;padding-block:20px;align-items:baseline}
+.notice time{flex:none;font-size:.9rem}
+
+/* 本文の区切り */
+.sec{padding-block:clamp(64px,9vw,116px)}
+.sec h2{margin-bottom:1.1em}
+.floor{background:var(--floor)}
+.lead{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,72px);align-items:end}
+.lead .pic{margin-left:calc((min(var(--wide),100vw - 40px) - 100vw)/2)}
+.pic{margin:0}
+.pic figcaption{font-size:.88rem;line-height:1.6;margin-top:8px}
+.leaf{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,6vw,88px);align-items:start}
+.leaf .big img{aspect-ratio:3/4;object-position:40% 75%}
+.leaf .side{padding-top:clamp(0px,5vw,70px)}
+.leaf .side .pic{width:72%;margin-top:44px}
+.leaf .side .pic img{aspect-ratio:1/1}
+
+/* 店の一覧 */
+.shoplist>li{display:grid;grid-template-columns:11rem 1fr 1.1fr;gap:12px 36px;padding:30px 0;border-top:2px solid var(--ink)}
+.shoplist{list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}
+.shoplist h3{font-size:1.6rem}
+.shoplist p{margin-bottom:.5em}
+
+/* 料金 */
+.scroll{overflow-x:auto}
+table{table-layout:fixed;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.price th,.price td{padding:14px 10px 14px 0;border-bottom:1px solid #aaa;text-align:left;font-weight:400}
+.price td{text-align:right;font-size:1.15rem;font-weight:700;white-space:nowrap}
+.price th:first-child{width:46%}
+.price thead th{font-size:.92rem;border-bottom:2px solid var(--ink)}
+.price thead th:not(:first-child){text-align:right}
+.pricerow{display:grid;grid-template-columns:14rem 1fr;gap:16px 56px;margin-bottom:64px}
+.pricerow:last-child{margin-bottom:0}
+.pricerow>div:first-child p{font-size:.95rem;margin-top:10px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+
+/* ブログ */
+.posts{list-style:none;margin:0;padding:0}
+.posts li{display:grid;grid-template-columns:7.5rem 1fr;padding:15px 0;border-bottom:1px solid #bbb}
+.posts time{font-size:.92rem}
+.posts a{text-decoration:none;font-weight:700}
+.posts a:hover{text-decoration:underline}
+.more{margin-top:32px}
+.btn{display:inline-block;border:2px solid var(--ink);padding:9px 24px;font-weight:700;text-decoration:none;background:#fff}
+.btn:hover{background:var(--sign)}
+
+/* 下層ページ */
+.title{padding-block:56px 0}
+.title h1{display:inline-block;background:var(--sign);padding:10px 26px;font-size:clamp(1.8rem,4vw,2.5rem);transform:rotate(-1.6deg)}
+.shop{padding-block:clamp(56px,8vw,96px)}
+.shop .in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,72px)}
+.shop .photos{display:grid;gap:4px;align-content:start}
+.shop .photos img{aspect-ratio:4/5}
+.shop .photos img+img{aspect-ratio:4/3}
+.shop h2{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:.4em}
+.shop.taka{background:var(--navy);color:#fff}
+.shop.taka .btn{color:var(--ink)}
+.shop.taka :focus-visible{outline-color:var(--sign)}
+.shop.eno{background:var(--deck)}
+dl{margin:28px 0}
+dl>div{display:grid;grid-template-columns:7rem 1fr;padding:11px 0;border-top:1px solid currentColor}
+dl>div:last-child{border-bottom:1px solid currentColor}
+dt{font-weight:700}
+dd{margin:0}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+
+/* フッター */
+.foot{background:var(--ink);color:#fff;padding-block:56px 32px;font-size:.95rem}
+.foot .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px}
+.foot h2{font-size:1.5rem}
+.foot h3{font-size:1.1rem;margin-bottom:6px}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot .age{grid-column:1/-1;border-top:1px solid #6b6560;padding-top:22px}
+
+@media(max-width:800px){
+  html{scroll-padding-top:128px}
+  .head .wrap{flex-direction:column;min-height:0;padding-block:4px 2px}
+  .logo{transform:scale(.82);margin-block:-6px}
+  .nav{width:100%;justify-content:space-between;gap:8px;font-size:.92rem}
+  .doors{grid-template-columns:1fr 1fr 1fr;height:56vh;min-height:360px;gap:3px}
+  .doors a:last-child img{object-position:14% 40%!important}
+  .price thead th{font-size:.8rem}
+  .doors span{font-size:.95rem;padding:9px}
+  .hero{padding-bottom:36px}
+  .board{position:relative;left:auto;bottom:auto;margin:-64px auto 0;padding:22px 20px 18px}
+  .today li{grid-template-columns:5.4em 1fr auto;font-size:.92rem;gap:6px}
+  .notice .wrap{flex-direction:column;gap:2px}
+  .lead,.leaf,.split,.shop .in,.pricerow{grid-template-columns:1fr}
+  .lead .pic{margin-inline:-20px}
+  .shoplist>li{grid-template-columns:1fr}
+  .posts li{grid-template-columns:1fr}
+  .foot .wrap{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
